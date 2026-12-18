@@ -15,12 +15,14 @@ jobs:
         run: |
           mkdir project
           unzip -q pater.zip -d project
-          ls -la project
 
       - name: Fix Kotlin duplicate classes
         run: |
           sed -i "/^dependencies {/a\    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')" project/app/build.gradle
-          cat project/app/build.gradle
+
+      - name: Fix getContext typo
+        run: |
+          sed -i 's/getContext\([,)]\)/getContext()\1/g' project/app/src/main/java/com/patrol/battleroyale/ui/InventoryScreenView.java
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
